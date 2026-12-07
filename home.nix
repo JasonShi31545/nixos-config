@@ -2,6 +2,10 @@
 
 
 { config, pkgs, ... }:
+let
+  dotfiles = "${config.home.homeDirectory}/nix/nixos-config/dotfiles";
+  link = path: config.lib.file.mkOutOfStoreSymlink "${dotfiles}/${path}";
+in
 {
   #imports = with inputs; [
   #];
@@ -74,17 +78,17 @@
 
   # Put all the paths of the sources of my configuration files in this setting.
   home.file = {
-      ".gitconfig".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/git/gitconfig;
-      ".config/conky/conky.conf".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/conky/conky.conf;
-      ".config/foot/foot.ini".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/foot/foot.ini;
-      ".config/rofi/theme.rasi".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/rofi/theme.rasi;
-      ".config/rofi/colors.rasi".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/rofi/colors.rasi;
-      ".config/rofi/fonts.rasi".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/rofi/fonts.rasi;
-      ".config/swaylock/config".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/swaylock/config;
-      ".config/waybar/config".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/waybar/config;
-      ".config/waybar/style.css".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/waybar/style.css;
-      ".Xdefaults".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/X/Xdefaults;
-      ".Xresources".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/X/Xresources;
+      ".gitconfig".source = link "git/gitconfig";
+      ".config/conky/conky.conf".source = link "conky/conky.conf";
+      ".config/foot/foot.ini".source = link "foot/foot.ini";
+      ".config/rofi/theme.rasi".source = link "rofi/theme.rasi";
+      ".config/rofi/colors.rasi".source = link "rofi/colors.rasi";
+      ".config/rofi/fonts.rasi".source = link "rofi/fonts.rasi";
+      ".config/swaylock/config".source = link "swaylock/config";
+      ".config/waybar/config".source = link "waybar/config";
+      ".config/waybar/style.css".source = link "waybar/style.css";
+      ".Xdefaults".source = link "X/Xdefaults";
+      ".Xresources".source = link "X/Xresources";
   };
 
   programs.fastfetch.enable = true;
