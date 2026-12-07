@@ -48,9 +48,6 @@
   # Latest Kernel
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  # INITRD SystemD
-  boot.initrd.systemd.enable = true;
-
   # luks
 
   boot.initrd.luks.devices."luksroot" = {
@@ -120,6 +117,11 @@
   # TailScale
 
   services.tailscale.enable = true;
+
+  # v2rayA for shadowsocks
+  services.v2raya = {
+    enable = true;
+  };
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
