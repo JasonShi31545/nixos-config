@@ -119,9 +119,9 @@
   services.tailscale.enable = true;
 
   # v2rayA for shadowsocks
-  services.v2raya = {
-    enable = true;
-  };
+  #services.v2raya = {
+  #  enable = true;
+  #};
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
